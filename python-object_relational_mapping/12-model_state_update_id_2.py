@@ -1,5 +1,5 @@
 #!/usr/bin/python3
-"""adds new state to database"""
+"""Change the name of a state from the database"""
 
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
@@ -17,11 +17,10 @@ if __name__ == "__main__":
     Session = sessionmaker(bind=engine)
     session = Session()
 
-    new_state = State(name="Louisiana")
+    state = session.query(State).filter(State.id == 2).first()
 
-    session.add(new_state)
+    state.name = "New Mexico"
+
     session.commit()
-
-    print(new_state.id)
 
     session.close()
